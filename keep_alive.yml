@@ -1,0 +1,15 @@
+name: Keep Space Awake
+
+on:
+  schedule:
+    # سيتم تشغيل المهمة كل ساعة (00:00, 01:00, وهكذا)
+    - cron: '0 * * * *'
+  workflow_dispatch: # يتيح لك تشغيل المهمة يدوياً للتجربة
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Ping to Hugging Face
+        run: |
+          curl -I https://alialjmaal51-download-vip.hf.space
